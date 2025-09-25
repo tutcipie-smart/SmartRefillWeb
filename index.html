@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartRefill – Riwayat Galon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #007bff; /* biru menyala */
+      color: #fff;
+    }
+
+    header {
+      text-align: center;
+      padding: 24px 0 8px;
+      font-size: 28px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    hr {
+      border: none;
+      border-top: 2px solid rgba(255,255,255,0.3);
+      width: 80%;
+      margin: 0 auto 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 0 20px 40px;
+    }
+
+    .history-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background-color: #fff;
+      border-radius: 12px;
+      color: #333;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.01);
+    }
+
+    .card-status {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 600;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .status-hijau {
+      background-color: #28a745;
+    }
+
+    .status-kuning {
+      background-color: #ffc107;
+      color: #333;
+    }
+
+    .status-merah {
+      background-color: #dc3545;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      color: #007bff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .detail {
+      margin-top: 10px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .detail.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>SmartRefill</header>
+  <hr />
+
+  <div class="container">
+    <div class="history-title">Riwayat Pengecekan</div>
+
+    <!-- Card 1 -->
+    <div class="card">
+      <strong>ID Galon: GALON-123</strong><br />
+      25 September 2025 – 20:20 WIB<br />
+      <span class="card-status status-hijau">HIJAU</span>
+      <div class="arrow" onclick="toggleDetail(this)">➤</div>
+      <div class="detail">
+        Tidak ada kerusakan apapun.<br />
+        Presentase aman: 100%
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <strong>ID Galon: GALON-456</strong><br />
+      25 September 2025 – 19:45 WIB<br />
+      <span class="card-status status-kuning">KUNING</span>
+      <div class="arrow" onclick="toggleDetail(this)">➤</div>
+      <div class="detail">
+        Terdapat retak kecil, goresan, noda.<br />
+        Presentase aman: &gt;50%
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <strong>ID Galon: GALON-789</strong><br />
+      25 September 2025 – 18:10 WIB<br />
+      <span class="card-status status-merah">MERAH</span>
+      <div class="arrow" onclick="toggleDetail(this)">➤</div>
+      <div class="detail">
+        Terdapat retak jelas bahkan oleh mata manusia.<br />
+        Presentase aman: &lt;50%
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleDetail(el) {
+      const detail = el.nextElementSibling;
+      detail.classList.toggle('active');
+    }
+  </script>
+</body>
+</html>
